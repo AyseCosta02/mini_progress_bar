@@ -42,3 +42,10 @@ The package exports three names:
 TTY detection happens once, in `__init__`, by calling `stream.isatty()` if it exists. A stream
 without an `isatty` method (such as `io.StringIO`) is treated as non-TTY. If you replace a
 `ProgressBar`'s stream after construction, the cached decision is not revisited.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
